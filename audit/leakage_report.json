@@ -1,0 +1,170 @@
+{
+ "public_sizes": {
+  "yang_schema": {
+   "prompts": 206
+  },
+  "conflict_order": {
+   "prompts": 52
+  },
+  "requirements_reconciliation": {
+   "prompts": 52
+  },
+  "composition": {
+   "prompts": 56
+  }
+ },
+ "references": {
+  "train_snapshot_v71": {
+   "prompts": 105373,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  },
+  "train_snapshot_v98": {
+   "prompts": 118294,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  },
+  "sealed_skill_holdout_conflict": {
+   "prompts": 52,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  },
+  "sealed_skill_holdout_requirements": {
+   "prompts": 52,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  },
+  "sealed_composition_holdout_v98": {
+   "prompts": 120,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  },
+  "sealed_bench_held_out_slice": {
+   "prompts": 8,
+   "vs_public": {
+    "yang_schema": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "conflict_order": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "requirements_reconciliation": {
+     "exact": 0,
+     "normalized": 0
+    },
+    "composition": {
+     "exact": 0,
+     "normalized": 0
+    }
+   }
+  }
+ },
+ "public_cross_overlap": {
+  "yang_schema vs conflict_order": {
+   "exact": 0,
+   "normalized": 0
+  },
+  "yang_schema vs requirements_reconciliation": {
+   "exact": 0,
+   "normalized": 0
+  },
+  "yang_schema vs composition": {
+   "exact": 0,
+   "normalized": 0
+  },
+  "conflict_order vs requirements_reconciliation": {
+   "exact": 0,
+   "normalized": 0
+  },
+  "conflict_order vs composition": {
+   "exact": 0,
+   "normalized": 0
+  },
+  "requirements_reconciliation vs composition": {
+   "exact": 0,
+   "normalized": 0
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "v71": {
+  "yang_schema": {
+   "overall": {
+    "n": 206,
+    "pass": 199,
+    "pct": 96.6
+   },
+   "by_family": {
+    "instance_validity": {
+     "n": 67,
+     "pass": 61,
+     "pct": 91.0
+    },
+    "path_meaning": {
+     "n": 32,
+     "pass": 31,
+     "pct": 96.9
+    },
+    "revised_schema": {
+     "n": 26,
+     "pass": 26,
+     "pct": 100.0
+    },
+    "state_reconstruction": {
+     "n": 40,
+     "pass": 40,
+     "pct": 100.0
+    },
+    "typed_edit": {
+     "n": 41,
+     "pass": 41,
+     "pct": 100.0
+    }
+   },
+   "formatting": {
+    "n_applicable": 174,
+    "ok": 174,
+    "rate": 1.0,
+    "definition": "state_reconstruction/typed_edit: a complete JSON object is extractable; instance_validity/revised_schema: a readable leading verdict is present; path_meaning excluded (free text)"
+   },
+   "iv_invalid_node_hit": {
+    "n": 30,
+    "hit": 15
+   },
+   "ignored_gens": 8
+  },
+  "conflict_order": {
+   "n": 52,
+   "envelope_compliant": 52,
+   "envelope_rate": 1.0,
+   "verdict_correct_all": 31,
+   "verdict_accuracy_all": 0.5962,
+   "verdict_accuracy_envelope": 0.5962,
+   "full_exact": 10,
+   "full_exact_rate": 0.1923,
+   "classes": {
+    "detail_wrong": 21,
+    "clean": 10,
+    "verdict_wrong": 21
+   },
+   "confusion": {
+    "gold_true_pred_true": 24,
+    "gold_true_pred_false": 0,
+    "gold_false_pred_true": 21,
+    "gold_false_pred_false": 7,
+    "no_verdict": 0
+   }
+  },
+  "requirements_reconciliation": {
+   "overall": {
+    "n": 52,
+    "class_correct": 38,
+    "class_accuracy": 0.7308,
+    "full_correct": 8,
+    "full_accuracy": 0.1538,
+    "categories": {
+     "apply_error": 18,
+     "clarify_wrong_detail": 12,
+     "clean": 8,
+     "unparseable": 12,
+     "wrong_class": 2
+    }
+   },
+   "by_gold_class": {
+    "delta": {
+     "n": 32,
+     "class_correct": 18,
+     "class_accuracy": 0.5625,
+     "full_correct": 0,
+     "full_accuracy": 0.0,
+     "categories": {
+      "apply_error": 18,
+      "unparseable": 12,
+      "wrong_class": 2
+     },
+     "edit_exact": 0
+    },
+    "no-op": {
+     "n": 8,
+     "class_correct": 8,
+     "class_accuracy": 1.0,
+     "full_correct": 8,
+     "full_accuracy": 1.0,
+     "categories": {
+      "clean": 8
+     },
+     "edit_exact": 0
+    },
+    "clarify": {
+     "n": 12,
+     "class_correct": 12,
+     "class_accuracy": 1.0,
+     "full_correct": 0,
+     "full_accuracy": 0.0,
+     "categories": {
+      "clarify_wrong_detail": 12
+     },
+     "edit_exact": 0
+    }
+   },
+   "confusion": {
+    "delta->delta": 18,
+    "delta->clarify": 1,
+    "delta->other": 1,
+    "no-op->no-op": 8,
+    "clarify->clarify": 12,
+    "delta->unparseable": 12
+   }
+  },
+  "composition": {
+   "n": 56,
+   "unparseable": 0,
+   "unsupported_op": 0,
+   "invalid_edit": 25,
+   "applied": 31,
+   "intended_achieved": 18,
+   "preservation_ok": 18,
+   "semantic_pass": 18,
+   "semantic_pass_pct": 32.1,
+   "applied_intended_and_preserved": 18,
+   "applied_intended_not_preserved": 0,
+   "applied_preserved_not_intended": 0,
+   "applied_neither": 13
+  }
+ },
+ "v98": {
+  "yang_schema": {
+   "overall": {
+    "n": 206,
+    "pass": 199,
+    "pct": 96.6
+   },
+   "by_family": {
+    "instance_validity": {
+     "n": 67,
+     "pass": 61,
+     "pct": 91.0
+    },
+    "path_meaning": {
+     "n": 32,
+     "pass": 31,
+     "pct": 96.9
+    },
+    "revised_schema": {
+     "n": 26,
+     "pass": 26,
+     "pct": 100.0
+    },
+    "state_reconstruction": {
+     "n": 40,
+     "pass": 40,
+     "pct": 100.0
+    },
+    "typed_edit": {
+     "n": 41,
+     "pass": 41,
+     "pct": 100.0
+    }
+   },
+   "formatting": {
+    "n_applicable": 174,
+    "ok": 174,
+    "rate": 1.0,
+    "definition": "state_reconstruction/typed_edit: a complete JSON object is extractable; instance_validity/revised_schema: a readable leading verdict is present; path_meaning excluded (free text)"
+   },
+   "iv_invalid_node_hit": {
+    "n": 30,
+    "hit": 16
+   },
+   "ignored_gens": 8
+  },
+  "conflict_order": {
+   "n": 52,
+   "envelope_compliant": 51,
+   "envelope_rate": 0.9808,
+   "verdict_correct_all": 44,
+   "verdict_accuracy_all": 0.8462,
+   "verdict_accuracy_envelope": 0.8627,
+   "full_exact": 30,
+   "full_exact_rate": 0.5769,
+   "classes": {
+    "detail_wrong": 14,
+    "clean": 30,
+    "verdict_wrong": 7,
+    "unparseable": 1
+   },
+   "confusion": {
+    "gold_true_pred_true": 24,
+    "gold_true_pred_false": 0,
+    "gold_false_pred_true": 7,
+    "gold_false_pred_false": 20,
+    "no_verdict": 1
+   }
+  },
+  "requirements_reconciliation": {
+   "overall": {
+    "n": 52,
+    "class_correct": 43,
+    "class_accuracy": 0.8269,
+    "full_correct": 20,
+    "full_accuracy": 0.3846,
+    "categories": {
+     "apply_error": 23,
+     "clean": 20,
+     "unparseable": 3,
+     "wrong_class": 6
+    }
+   },
+   "by_gold_class": {
+    "delta": {
+     "n": 32,
+     "class_correct": 23,
+     "class_accuracy": 0.7188,
+     "full_correct": 0,
+     "full_accuracy": 0.0,
+     "categories": {
+      "apply_error": 23,
+      "unparseable": 3,
+      "wrong_class": 6
+     },
+     "edit_exact": 0
+    },
+    "no-op": {
+     "n": 8,
+     "class_correct": 8,
+     "class_accuracy": 1.0,
+     "full_correct": 8,
+     "full_accuracy": 1.0,
+     "categories": {
+      "clean": 8
+     },
+     "edit_exact": 0
+    },
+    "clarify": {
+     "n": 12,
+     "class_correct": 12,
+     "class_accuracy": 1.0,
+     "full_correct": 12,
+     "full_accuracy": 1.0,
+     "categories": {
+      "clean": 12
+     },
+     "edit_exact": 0
+    }
+   },
+   "confusion": {
+    "delta->delta": 23,
+    "delta->unparseable": 3,
+    "delta->no-op": 6,
+    "no-op->no-op": 8,
+    "clarify->clarify": 12
+   }
+  },
+  "composition": {
+   "n": 56,
+   "unparseable": 0,
+   "unsupported_op": 0,
+   "invalid_edit": 0,
+   "applied": 56,
+   "intended_achieved": 56,
+   "preservation_ok": 56,
+   "semantic_pass": 56,
+   "semantic_pass_pct": 100.0,
+   "applied_intended_and_preserved": 56,
+   "applied_intended_not_preserved": 0,
+   "applied_preserved_not_intended": 0,
+   "applied_neither": 0
+  }
+ }
+}
