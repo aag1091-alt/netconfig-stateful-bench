@@ -1,8 +1,15 @@
 # netconfig-stateful-bench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982529.svg)](https://doi.org/10.5281/zenodo.24982529)
+
 A model-neutral benchmark for **stateful network-configuration
 reasoning**: given a network's current state and an intent,
 produce the right typed change — and nothing else.
+
+**Cite:** Gosavi, Avinash Ashok (2026). *netconfig-stateful-bench: a
+model-neutral benchmark for stateful network-configuration reasoning
+(v0.1.1)*. Zenodo. https://doi.org/10.5281/zenodo.24982529
+(archived release v0.1.1; content identical to v0.1)
 
 v0.1 pins one platform slice (Cisco IOS XE 26.2.1 native YANG,
 cat9k module set) and four tasks, 366 public cases:
