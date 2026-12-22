@@ -60,13 +60,13 @@ class TestGold(unittest.TestCase):
                 self.assertEqual(summary["overall"]["pass"],
                                  summary["overall"]["n"])
             elif task == "conflict_order":
-                self.assertEqual(summary["full_exact"], 52)
+                self.assertEqual(summary["full_exact"], 148)
                 self.assertEqual(summary["envelope_rate"], 1.0)
             elif task == "requirements_reconciliation":
                 self.assertEqual(summary["overall"]["full_accuracy"],
                                  1.0)
             elif task == "composition":
-                self.assertEqual(summary["semantic_pass"], 56)
+                self.assertEqual(summary["semantic_pass"], 104)
 
 
 class TestEquivalentEdits(unittest.TestCase):

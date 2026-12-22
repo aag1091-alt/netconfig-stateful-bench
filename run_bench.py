@@ -5,7 +5,7 @@ Fully offline: stdlib only, no network, no API keys. Scores a
 generations file against the public cases and reports the six
 distinct metric families separately (see scorer/metrics.py and
 SPEC.md). Rendering and device readback are unsupported in
-v0.1 and are reported as such, never silently dropped.
+v0.2 and are reported as such, never silently dropped.
 
 Generations format: JSONL, one object per case:
   {"id": "<case id>", "generated": "<raw model output>",
@@ -23,6 +23,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -45,21 +46,33 @@ ARMS = ("v71", "v98")
 
 
 def load_jsonl(p: Path):
-    return [json.loads(l) for l in p.read_text().splitlines()
+    return [json.loads(l) for l in p.read_text(encoding="utf-8-sig").splitlines()
             if l.strip()]
 
 
 def load_gens(p: Path):
     gens = {}
     for r in load_jsonl(p):
+        if r["id"] in gens or not isinstance(r["generated"], str):
+            raise ValueError("Duplicate ID or non-text generation")
         gens[r["id"]] = r
     return gens
 
 
-def score_task(task, gens_path, cases_root=HERE):
+def score_task(task, gens_path, cases_root=HERE, *, legacy=False):
     rel, fn = TASKS[task]
     cases = load_jsonl(cases_root / rel)
+    if legacy:
+        # Published baselines cover exactly the frozen v0.1 prefix.
+        meta = json.loads((cases_root / "cases/MANIFEST.v0.1.json").read_bytes())
+        pin = meta["files"][rel.removeprefix("cases/")]
+        prefix = (cases_root / rel).read_bytes().splitlines(keepends=True)[:pin["records"]]
+        if hashlib.sha256(b"".join(prefix)).hexdigest() != pin["sha256"]:
+            raise ValueError(f"Changed v0.1 cases for {task}")
+        cases = cases[:pin["records"]]
     gens = load_gens(gens_path)
+    if not legacy and set(gens) != {r["id"] for r in cases}:
+        raise ValueError(f"Generation IDs must exactly match {len(cases)} {task} cases")
     summary, rows = fn(cases, gens)
     return {"task": task, "summary": summary,
             "metrics": metrics.distinct_metrics(task, summary, rows),
@@ -75,7 +88,7 @@ def print_report(res):
         if m["supported"]:
             print(f"  {name}: {json.dumps(m['value'])}")
         else:
-            print(f"  {name}: UNSUPPORTED — {m['note']}")
+            print(f"  {name}: UNSUPPORTED - {m['note']}")
 
 
 def cmd_score(args) -> int:
@@ -123,6 +136,7 @@ def compare(task, got, want):
 
 
 def cmd_verify(args) -> int:
+    print("Historical v0.1 baselines (366 cases)")
     expected = json.loads(
         (HERE / "baselines/expected_scores.json").read_text())
     fail = 0
@@ -130,7 +144,7 @@ def cmd_verify(args) -> int:
         for task in TASKS:
             gp = (HERE / "baselines" / "generations" / arm
                   / f"{task}.jsonl")
-            res = score_task(task, gp)
+            res = score_task(task, gp, legacy=True)
             errs = compare(task, res["summary"], expected[arm][task])
             status = "PASS" if not errs else "FAIL"
             if errs:

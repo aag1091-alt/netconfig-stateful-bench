@@ -6,7 +6,7 @@
       "orcid": "0009-0002-2134-9335"
     }
   ],
-  "description": "A model-neutral benchmark for stateful network-configuration reasoning: given a network's current state and an intent, produce the right typed change — and nothing else. v0.1 pins one platform slice (Cisco IOS XE 26.2.1 native YANG, cat9k module set) and four tasks over 366 public, project-authored cases: yang_schema (206), conflict_order (52), requirements_reconciliation (52), and composition (56). Ships a fully offline, stdlib-only scorer that reports six distinct metric families separately (intended change, preservation, clarification, formatting, rendering — unsupported in v0.1, device readback — unsupported in v0.1), recorded baseline generations for two published checkpoints with exactly-reproduced scores, a provenance/licensing/leakage audit (zero prompt collisions with both checkpoints' training snapshots and all sealed holdouts), and a documented holdout policy: sealed endpoint holdouts are never published (existence and counts only).",
+  "description": "A model-neutral benchmark for stateful network configuration reasoning with 648 public cases across YANG schema (300), ordered conflicts (148), requirements reconciliation (96) and composition (104). Includes an offline scorer and optional NetConfEval adapter. Recorded model baselines and leakage audits cover the original 366 cases only.",
   "keywords": [
     "network configuration",
     "benchmark",
@@ -34,7 +34,7 @@
       "resource_type": "software"
     }
   ],
-  "title": "netconfig-stateful-bench: a model-neutral benchmark for stateful network-configuration reasoning (v0.1.1)",
+  "title": "netconfig-stateful-bench: a model-neutral benchmark for stateful network-configuration reasoning (v0.2.0)",
   "upload_type": "software",
-  "version": "0.1.1"
+  "version": "0.2.0"
 }

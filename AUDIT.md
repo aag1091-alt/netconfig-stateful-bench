@@ -1,5 +1,11 @@
 # Provenance, licensing, and leakage audit — v0.1
 
+This historical audit covers the original 366 records pinned in
+[the v0.1 manifest](cases/MANIFEST.v0.1.json). For v0.2.0, the
+282 additional public cases were imported from Hugging Face.
+They have automated parity and scoring checks only. No new
+private holdout, leakage audit or independent review is claimed.
+
 Written **before** publication (2026-12-07) and included in the
 repository. Scope: every public case file, the baseline
 generations, and the scorer code.

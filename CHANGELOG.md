@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.0
+
+- Matched the public Hugging Face release at 7c66bdcf. Added 94 YANG,
+  96 ordered conflict, 44 reconciliation and 48 composition cases.
+- Preserved the original case bytes as prefixes, with their original
+  manifest in cases/MANIFEST.v0.1.json. Baseline verification remains
+  scoped to those records. No v0.2 model scores are claimed.
+- Added the NetConfEval adapter, reachability CSV and offline checks.
+  Scoring requires exactly one text generation per selected case ID.
+- This public expansion has no new sealed counterpart. Its automated
+  checks do not extend the original training or holdout leakage audit.
+
 ## v0.1 — 2026-12-07
 
 Initial public release, split out of the NetConfig SLM project

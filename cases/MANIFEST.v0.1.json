@@ -1,0 +1,55 @@
+{
+ "version": "0.1.0",
+ "files": {
+  "yang_schema/bench.jsonl": {
+   "records": 206,
+   "sha256": "107f191b0009d3fbda1500adeb634384c64c50fe6ba047d138155b05ef7ef958",
+   "source": "yang-learn/tinker-bench/bench214/benchmark.jsonl",
+   "source_repo": "github.com/aag1091-alt/netconfig-slm",
+   "origin": "project-authored frozen bench v1 (template + hand-authored items), generators in the source repo under yang-learn/",
+   "note": "bench214 in the source project = these 206 items + an 8-item held-out slice that stays sealed under the holdout policy and is not exported."
+  },
+  "conflict_order/dev.jsonl": {
+   "records": 52,
+   "sha256": "2c7bf4d86b61e13d86093df61664b79679580a8d318a7eef7b643c20940452b8",
+   "source": "yang-learn/skill-tranche/conflict_order/batch1/dev.jsonl + dev_meta.jsonl (line-aligned join)",
+   "source_repo": "github.com/aag1091-alt/netconfig-slm",
+   "origin": "project-authored synthetic policy statements (gen_conflict_order.py), labels by the project's independent checker (checker.py); batch1 commit f5678ea3",
+   "pinned_sha256_source_dev": "2e1e4f084c0b739932d80bca63e927b603fba721d5eb15e2b6f0fe929dc7b05b"
+  },
+  "requirements_reconciliation/dev.jsonl": {
+   "records": 52,
+   "sha256": "a615214ac35d2e575589e6e49843ba24ed1ae1caaed35621537e623c4ba58313",
+   "source": "yang-learn/skill-tranche/requirements_reconciliation/batch1/dev.jsonl + dev_meta.jsonl (line-aligned join)",
+   "source_repo": "github.com/aag1091-alt/netconfig-slm",
+   "origin": "project-authored synthetic states/requirements (gen_reconcile.py), targets verified by the project's independent checker 2 (verify_batch.py); batch1 commit 4bacb717",
+   "pinned_sha256_source_dev": "c0fedcd1d25783e679f34d08dd87e868763ac484e6213b75ef5d2a9b8a6498f6"
+  },
+  "composition/dev.jsonl": {
+   "records": 56,
+   "sha256": "960f242ff33f2f067d1f573dc5bf012498ecae8f1926013d87533ee20915af8c",
+   "source": "yang-learn/skill-tranche/composition_dev/dev.jsonl + instances/compdev/*.json (inlined)",
+   "source_repo": "github.com/aag1091-alt/netconfig-slm",
+   "origin": "project-authored multi-edit composition cases (build_composition_dev.py), independently verified (VERIFICATION_REPORT.json: 56/56 apply + preservation, 112/112 yangson valid); commit 0cd72aa5",
+   "pinned_sha256_source_dev": "edd3bda8b44f93349b3c0de663b2838a8f941f2b09671b0e16782f1fc7587466"
+  }
+ },
+ "sealed_inventory": {
+  "skill_holdout_conflict_order": {
+   "records": 52,
+   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+  },
+  "skill_holdout_requirements_reconciliation": {
+   "records": 52,
+   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+  },
+  "composition_holdout_v98": {
+   "records": 120,
+   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+  },
+  "bench_held_out_slice": {
+   "records": 8,
+   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+  }
+ }
+}

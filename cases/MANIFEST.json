@@ -1,55 +1,57 @@
 {
- "version": "0.1.0",
- "files": {
-  "yang_schema/bench.jsonl": {
-   "records": 206,
-   "sha256": "107f191b0009d3fbda1500adeb634384c64c50fe6ba047d138155b05ef7ef958",
-   "source": "yang-learn/tinker-bench/bench214/benchmark.jsonl",
-   "source_repo": "github.com/aag1091-alt/netconfig-slm",
-   "origin": "project-authored frozen bench v1 (template + hand-authored items), generators in the source repo under yang-learn/",
-   "note": "bench214 in the source project = these 206 items + an 8-item held-out slice that stays sealed under the holdout policy and is not exported."
+  "version": "0.2.0",
+  "total": 648,
+  "hugging_face": "https://huggingface.co/datasets/aag1091/netconfig-stateful-bench/tree/7c66bdcf1a651c727e11ecaaacd81324656d4f03",
+  "files": {
+    "yang_schema/bench.jsonl": {
+      "records": 300,
+      "sha256": "728faa51c8c1c06c29b4f5d042276ed09e01facc04efbd874e209f2a5ef3c0cd",
+      "legacy_records": 206,
+      "added": 94,
+      "parquet": "data/yang_schema.parquet",
+      "parquet_sha256": "1181f2ab00ffbc1632ef6556e9c9b0f3dc24d50b1e914eb8e37843f2cdd52a5f"
+    },
+    "conflict_order/dev.jsonl": {
+      "records": 148,
+      "sha256": "40d6075930eb89715d15247c568f351b1d14520aca83b14a4e5aba5fa4694f98",
+      "legacy_records": 52,
+      "added": 96,
+      "parquet": "data/conflict_order.parquet",
+      "parquet_sha256": "1dbff9a534af19572fb2c25041d4234e4a737995f69884baf1edefd9c1188c00"
+    },
+    "requirements_reconciliation/dev.jsonl": {
+      "records": 96,
+      "sha256": "8f6d10f51d73ebf117b20e80e4c7d5c1b6e721041a3d93499571e256b6666e5b",
+      "legacy_records": 52,
+      "added": 44,
+      "parquet": "data/requirements_reconciliation.parquet",
+      "parquet_sha256": "451f8a848023803e97ac5f228522ef1155336c5e978d58397aa8ff83cfb39000"
+    },
+    "composition/dev.jsonl": {
+      "records": 104,
+      "sha256": "92adf2999ece95d2b3829027362c335b2e8559a32751d66baa88ff6965cb4294",
+      "legacy_records": 56,
+      "added": 48,
+      "parquet": "data/composition.parquet",
+      "parquet_sha256": "ec19ed921dfc48d9b0dfdc6ee6b637d386acbbc60da9b1eb706b98256c19c577"
+    }
   },
-  "conflict_order/dev.jsonl": {
-   "records": 52,
-   "sha256": "2c7bf4d86b61e13d86093df61664b79679580a8d318a7eef7b643c20940452b8",
-   "source": "yang-learn/skill-tranche/conflict_order/batch1/dev.jsonl + dev_meta.jsonl (line-aligned join)",
-   "source_repo": "github.com/aag1091-alt/netconfig-slm",
-   "origin": "project-authored synthetic policy statements (gen_conflict_order.py), labels by the project's independent checker (checker.py); batch1 commit f5678ea3",
-   "pinned_sha256_source_dev": "2e1e4f084c0b739932d80bca63e927b603fba721d5eb15e2b6f0fe929dc7b05b"
-  },
-  "requirements_reconciliation/dev.jsonl": {
-   "records": 52,
-   "sha256": "a615214ac35d2e575589e6e49843ba24ed1ae1caaed35621537e623c4ba58313",
-   "source": "yang-learn/skill-tranche/requirements_reconciliation/batch1/dev.jsonl + dev_meta.jsonl (line-aligned join)",
-   "source_repo": "github.com/aag1091-alt/netconfig-slm",
-   "origin": "project-authored synthetic states/requirements (gen_reconcile.py), targets verified by the project's independent checker 2 (verify_batch.py); batch1 commit 4bacb717",
-   "pinned_sha256_source_dev": "c0fedcd1d25783e679f34d08dd87e868763ac484e6213b75ef5d2a9b8a6498f6"
-  },
-  "composition/dev.jsonl": {
-   "records": 56,
-   "sha256": "960f242ff33f2f067d1f573dc5bf012498ecae8f1926013d87533ee20915af8c",
-   "source": "yang-learn/skill-tranche/composition_dev/dev.jsonl + instances/compdev/*.json (inlined)",
-   "source_repo": "github.com/aag1091-alt/netconfig-slm",
-   "origin": "project-authored multi-edit composition cases (build_composition_dev.py), independently verified (VERIFICATION_REPORT.json: 56/56 apply + preservation, 112/112 yangson valid); commit 0cd72aa5",
-   "pinned_sha256_source_dev": "edd3bda8b44f93349b3c0de663b2838a8f941f2b09671b0e16782f1fc7587466"
+  "sealed_inventory": {
+    "skill_holdout_conflict_order": {
+      "records": 52,
+      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+    },
+    "skill_holdout_requirements_reconciliation": {
+      "records": 52,
+      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+    },
+    "composition_holdout_v98": {
+      "records": 120,
+      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+    },
+    "bench_held_out_slice": {
+      "records": 8,
+      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+    }
   }
- },
- "sealed_inventory": {
-  "skill_holdout_conflict_order": {
-   "records": 52,
-   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-  },
-  "skill_holdout_requirements_reconciliation": {
-   "records": 52,
-   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-  },
-  "composition_holdout_v98": {
-   "records": 120,
-   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-  },
-  "bench_held_out_slice": {
-   "records": 8,
-   "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-  }
- }
 }

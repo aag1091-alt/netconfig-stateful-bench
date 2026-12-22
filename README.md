@@ -11,22 +11,37 @@ model-neutral benchmark for stateful network-configuration reasoning
 (v0.1.1)*. Zenodo. https://doi.org/10.5281/zenodo.24982529
 (archived release v0.1.1; content identical to v0.1)
 
-v0.1 pins one platform slice (Cisco IOS XE 26.2.1 native YANG,
-cat9k module set) and four tasks, 366 public cases:
+## Version 0.2.0 · 648 public cases
+
+[Run with NetConfEval](NETCONFEVAL.md) · [Hugging Face dataset](https://huggingface.co/datasets/aag1091/netconfig-stateful-bench/tree/7c66bdcf1a651c727e11ecaaacd81324656d4f03)
+
+Use the JSONL files in cases/ for standard-library scoring or the
+matching Parquet files in data/ for the NetConfEval adapter. Both
+represent the same 648 cases. Each track starts with its original records. Across the suite we kept
+366 cases and added 282.
+The platform examples use Cisco IOS XE 26.2.1 native YANG (cat9k).
+Revision questions include hypothetical local rules.
 
 | Task | Cases | What it grades |
 |---|---|---|
-| `yang_schema` | 206 | Schema knowledge: path meaning, instance validity, state reconstruction, typed edits, revised-schema judgements |
-| `conflict_order` | 52 | First-match policy-conflict detection with exact pair/winner/overlap detail |
-| `requirements_reconciliation` | 52 | Smallest edit set satisfying supplied requirements; no-op and clarify outcomes; semantic grading (apply → satisfy → preserve → minimal) |
-| `composition` | 56 | Multi-edit changes graded by semantic state application: intended end state achieved ∧ nothing else touched |
+| `yang_schema` | 300 | Schema knowledge: path meaning, instance validity, state reconstruction, typed edits, revised-schema judgements |
+| `conflict_order` | 148 | First-match policy-conflict detection with exact pair/winner/overlap detail |
+| `requirements_reconciliation` | 96 | Smallest edit set satisfying supplied requirements; no-op and clarify outcomes; semantic grading (apply → satisfy → preserve → minimal) |
+| `composition` | 104 | Multi-edit changes graded by semantic state application: intended end state achieved ∧ nothing else touched |
 
-Every run reports **six distinct metrics separately** —
+The run_bench.py CLI reports **six distinct metrics separately** —
 intended change, preservation, clarification, formatting,
 rendering, device readback. Rendering and device readback are
-**unsupported in v0.1** and are reported as unsupported, never
+**unsupported in v0.2.0** and are reported as unsupported, never
 as zero. See `SPEC.md` for the full specification and metric
 matrix.
+
+## Run the 648 cases with NetConfEval
+
+Follow the [installation and evaluation guide](NETCONFEVAL.md) for
+the pinned NetConfEval checkout, an offline integration check,
+a local Ollama run and instructions for scoring other models.
+Native Step 1 reachability experiments have separate metrics.
 
 ## Quick start (offline, stdlib only)
 
@@ -34,7 +49,7 @@ matrix.
 git clone https://github.com/aag1091-alt/netconfig-stateful-bench
 cd netconfig-stateful-bench
 
-# reproduce the recorded baselines for the two published
+# reproduce the original 366-case baselines for the two published
 # checkpoints (v71 default, v98 candidate):
 python3 run_bench.py verify-baselines
 
@@ -48,7 +63,7 @@ python3 -m unittest discover -s tests
 
 No network, no API keys, no dependencies beyond Python 3.10+.
 
-## Recorded baselines (public cases)
+## Historical v0.1 baselines (366 cases only)
 
 | Task | v71 (default) | v98 (candidate) |
 |---|---|---|
@@ -61,17 +76,19 @@ Details and reproduction protocol: `baselines/REPRODUCTION.md`.
 
 ## Integrity
 
-- **Provenance & leakage audit:** `AUDIT.md` — every case is
+- **Original 366 cases only.** `AUDIT.md` — every case is
   original project-authored material; zero exact/normalized
   prompt collisions with both published checkpoints' training
   snapshots and with every sealed holdout.
+- The additional 282 cases passed automated checks. They have no
+  independent human review, fresh vendor validation or holdout audit.
 - **Sealed holdouts:** endpoint evaluation sets (52+52 skill,
   120 composition, 8 bench) are *not* in this repository —
   existence and counts only, under the holdout policy in
   `MAINTENANCE.md`. Public cases are development data; do not
   tune on them and report the result as evaluation.
 - **No third-party benchmark data** is redistributed.
-  NetConfEval is named for attribution only.
+  The optional integration uses a separate upstream checkout.
 - Case and score manifests are sha256-pinned and frozen per
   release tag.
 
@@ -86,7 +103,10 @@ scorer/            offline graders (ported from the project)
 run_bench.py       CLI: score / verify-baselines
 baselines/         recorded generations, expected scores, REPRODUCTION.md
 tests/             scorer regression tests (unittest)
-tools/             case builder, baseline builder, leakage check
+data/              Hugging Face v0.2.0 Parquet files
+evaluate.py        prompt export and scoring with optional NetConfEval wrapper
+NETCONFEVAL.md     installation, offline check and model workflow
+tools/             legacy v0.1 builders and leakage check
 zenodo/            DOI deposit package (metadata + instructions)
 ```
 

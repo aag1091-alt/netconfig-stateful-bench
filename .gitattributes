@@ -1,0 +1,7 @@
+cases/**/*.jsonl text eol=lf
+cases/*.json text eol=lf
+data/*.parquet binary
+policies.csv -text whitespace=cr-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

@@ -17,7 +17,7 @@ Only public, project-authored material is exported:
 Sealed material is never read by this script except to COUNT lines
 for the manifest's sealed-inventory section (no content is copied).
 
-Usage: build_cases.py --source /path/to/netconfig-slm --out cases/
+Usage: build_cases.py --source /path/to/netconfig-slm --out legacy-export/
 """
 from __future__ import annotations
 
@@ -50,6 +50,8 @@ def main() -> int:
     src = Path(args.source)
     yl = src / "yang-learn"
     out = Path(args.out)
+    if out.resolve() == Path(__file__).resolve().parents[1] / "cases":
+        ap.error("This builder only exports v0.1. Choose a separate output directory.")
     manifest = {"version": "0.1.0", "files": {}, "sealed_inventory": {}}
 
     def emit(rel: str, rows: list, provenance: dict):

@@ -1,0 +1,6 @@
+pyarrow==27.0.0
+sortedcontainers==2.4.0
+langchain==0.3.30
+langchain-community==0.3.31
+langchain-core==0.3.86
+deepdiff==9.3.0
