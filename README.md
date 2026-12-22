@@ -1,5 +1,7 @@
 # netconfig-stateful-bench
 
+[NetConfig research](https://www.avinashgosavi.com/netconfig/) by [Avinash Gosavi](https://www.avinashgosavi.com/about/) ([aag1091](https://huggingface.co/aag1091)) · [Read the recovery analysis](https://www.avinashgosavi.com/post/netconfig-recovery-verification/) · [Share your agent results](https://github.com/aag1091-alt/netconfig-openenv/issues/1)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982529.svg)](https://doi.org/10.5281/zenodo.24982529)
 
 A model-neutral benchmark for **stateful network-configuration
