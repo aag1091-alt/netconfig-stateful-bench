@@ -1,0 +1,30 @@
+name: Publish benchmark tables
+on:
+  schedule:
+    - cron: '47 5,11,17,23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['results/*/scores.json', 'results/*/evaluation.zip', 'tools/*comparison*.py', '.github/workflows/comparisons.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-comparisons
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 -B tools/test_comparisons.py
+      - run: python3 -B tools/publish_comparisons.py
+      - run: |
+          git add -- 'results/*/comparison.csv'
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish comparisons from saved benchmark results'
+          git push origin HEAD:main
