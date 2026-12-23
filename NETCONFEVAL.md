@@ -1,13 +1,13 @@
 # Run Stateful Bench with NetConfEval
 
-Version 0.2.0 includes all 648 public cases from [Hugging Face](https://huggingface.co/datasets/aag1091/netconfig-stateful-bench/tree/7c66bdcf1a651c727e11ecaaacd81324656d4f03). The adapter uses [NetConfEval](https://github.com/RedHatResearch/NetConfEval)'s Step 1 input formatter, ChainStep and conflict output formatter. The stateful graders evaluate raw answer text. The separate native Step 1 exercise at the end uses different data and metrics.
+Version 0.3.0 includes all 648 public cases from [Hugging Face](https://huggingface.co/datasets/aag1091/netconfig-stateful-bench). The adapter uses [NetConfEval](https://github.com/RedHatResearch/NetConfEval)'s Step 1 input formatter, ChainStep and conflict output formatter. The stateful graders evaluate raw answer text. The separate native Step 1 exercise at the end uses different data and metrics.
 
 ## 1. Install
 
 Use Git and Python 3.12. Clone both projects as siblings. Run the remaining commands from the stateful benchmark root.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/aag1091-alt/netconfig-stateful-bench.git
+git clone --branch v0.3.0 https://github.com/aag1091-alt/netconfig-stateful-bench.git
 git clone https://github.com/RedHatResearch/NetConfEval.git
 git -C NetConfEval checkout 24edc15b6f94e1b5805ae904cc05676eca2f02fe
 cd netconfig-stateful-bench
@@ -28,7 +28,7 @@ python evaluate.py check
 python check_netconfeval.py ../NetConfEval
 ```
 
-The tests compare every JSONL case to the corresponding Parquet record. Reference answers should pass 300 YANG, 148 conflict, 96 reconciliation and 104 composition cases. Empty answers should pass zero. The integration check replays references through ChainStep and runs the upstream Step 1 conflict runner on 10 batches with scripted responses. This checks wiring and scoring. It gives no model accuracy estimate. After installation these checks run offline without a GPU, API key or network device.
+The tests compare every JSONL case to the corresponding Parquet record. Reference answers should pass 300 YANG, 148 conflict, 96 reconciliation and 104 composition cases. Empty answers should pass zero. The integration check replays references through ChainStep and runs the upstream Step 1 conflict runner on 10 batches and the translation runner on 9 batches with scripted responses. This checks wiring and scoring. It gives no model accuracy estimate. After installation these checks run offline without a GPU, API key or network device.
 
 ## 3. Evaluate a local model
 
@@ -72,11 +72,12 @@ Valid tracks are `yang_schema`, `conflict_order`, `requirements_reconciliation` 
 
 Report each track separately with model revision, adapter, decoding settings and case version. Report tuning on these public cases as development work. The historical verify-baselines command covers only the original 366 cases.
 
-## Optional native Step 1 experiment
+## Optional native Step 1 experiments
 
-The upstream runner generates unordered reachability conflicts from policies.csv. This file contains 92 distinct positive site/prefix policies projected from the new ordered examples. Projection drops first-match ordering and negative statements. Run from the same directory with the model installed.
+The upstream runner generates unordered reachability conflicts from policies.csv. This file contains 92 distinct positive site/prefix policies retained from v0.2 for historical comparison. Projection drops first-match ordering and negative statements. Run from the same directory with the model installed.
 
 ```sh
+python ../NetConfEval/netconfeval/step_1_formal_spec_translation.py --model llama3.1-4bit-ollama --policy_file policies.csv --policy_types reachability --batch_size 8 64 --n_runs 1 --results_path native-translation
 python ../NetConfEval/netconfeval/step_1_formal_spec_conflict_detection.py --model llama3.1-4bit-ollama --policy_file policies.csv --policy_types reachability --batch_size 8 64 --n_runs 1 --results_path native-results
 ```
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Semantic state-application scorer for the composition task
-(pinned dev set, 56 cases).
+(v0.3 and historical replay).
 
 Ported from the NetConfig SLM project's retention scorer
 (yang-learn/skill-tranche/composition_dev/baselines/
@@ -8,9 +8,9 @@ score_compdev_semantic.py). For each case, the generation's
 edits are applied to the case's before-state with the project's
 deterministic applier (scorer.applier). Grades:
 
-  (a) intended change achieved — applied state canonically
+  (a) intended change achieved â€” applied state canonically
       equals the gold after-state;
-  (b) preservation — the before->applied leaf diff removes
+  (b) preservation â€” the before->applied leaf diff removes
       nothing and touches only leaf paths in the gold intended
       diff.
 
@@ -25,6 +25,7 @@ instance files.
 from __future__ import annotations
 
 import json
+from .common import strict_object, same
 
 from .applier import apply_mine, diff_mine, intended_mine
 from .common import extract_json
@@ -41,7 +42,7 @@ def validate_edits(edits):
         if not isinstance(e, dict):
             return "invalid_edit", f"edit {i}: not an object"
         op = e.get("op")
-        if op not in SUPPORTED_OPS:
+        if not isinstance(op, str) or op not in SUPPORTED_OPS:
             return "unsupported_op", f"edit {i}: op={op!r}"
         if not isinstance(e.get("path"), str) or not e["path"]:
             return "invalid_edit", f"edit {i}: missing path"
@@ -69,7 +70,10 @@ def grade_case(rec, generated):
            "preservation_ok": False, "semantic_pass": False,
            "n_edits": 0, "changed_paths": None,
            "removed_paths": None}
-    obj = extract_json(generated)
+    strict = rec.get("version") == "0.3.0"
+    obj = strict_object(generated) if strict else extract_json(generated)
+    if strict and obj is not None and set(obj) != {"edits"}:
+        obj = None
     if obj is None or not isinstance(obj.get("edits"), list):
         row["category"] = "unparseable"
         row["detail"] = "no JSON object with an edits list"
@@ -81,15 +85,33 @@ def grade_case(rec, generated):
         row["category"] = cat
         row["detail"] = detail
         return row
+    if strict and any("list" not in e["target"] for e in edits):
+        row["category"] = "invalid_edit"
+        return row
     try:
         applied = apply_mine(before, edits)
+        if strict:
+            _canon(applied)
+            diff_mine(before, applied)
     except Exception as exc:  # noqa: BLE001
         row["category"] = "invalid_edit"
         row["detail"] = f"applier rejected: {type(exc).__name__}: {exc}"
         return row
     row["applied"] = True
     row["category"] = "applied"
-    row["intended_achieved"] = _canon(applied) == _canon(after)
+    def normalized(state):
+        if not strict:
+            return _canon(state)
+        import copy
+        state = copy.deepcopy(state)
+        vlans = state["Cisco-IOS-XE-native:native"]["vlan"]["Cisco-IOS-XE-vlan:configuration-entry"]
+        vlans.sort(key=_canon)
+        return _canon(state)
+    try:
+        row["intended_achieved"] = normalized(applied) == normalized(after)
+    except (KeyError, TypeError, AttributeError, RecursionError):
+        row.update(applied=False, category="invalid_edit")
+        return row
     d_added, d_removed, d_modified = diff_mine(before, applied)
     changed = ({p for p, _ in d_added}
                | {p for p, _, _ in d_modified})
@@ -98,6 +120,29 @@ def grade_case(rec, generated):
     row["removed_paths"] = sorted(removed)
     row["preservation_ok"] = (not removed
                               and changed <= intended_paths)
+    if strict:
+        # A final-state comparison alone misses temporary writes and stale guards.
+        expected = rec["fact"]["edits"]
+        required = ("target", "path", "op", "new")
+        def core(e):
+            return _canon({k: e[k] for k in required})
+        pending = {core(e): e for e in expected}
+        valid = True
+        for e in edits:
+            gold = pending.pop(core(e), None)
+            if (gold is None or set(e) - set(gold)
+                    or any(not same(v, gold[k]) for k, v in e.items())):
+                valid = False
+                break
+            if e["op"] == "set" and any(
+                    a["op"] == "add_entry" and a["new"]["vlan-id"] == str(e["new"])
+                    for a in pending.values()):
+                valid = False
+                break
+        row["minimal_and_bound"] = valid and not pending
+        row["idempotent"] = valid and same(apply_mine(applied, edits, ensure=True), applied)
+        if not row["minimal_and_bound"] or not row["idempotent"]:
+            return row
     row["semantic_pass"] = (row["intended_achieved"]
                             and row["preservation_ok"])
     return row
@@ -130,6 +175,10 @@ def aggregate(rows):
     agg["applied_neither"] = sum(
         1 for r in applied if not r["intended_achieved"]
         and not r["preservation_ok"])
+    if any("minimal_and_bound" in r for r in rows):
+        agg["replay_pass"] = sum(r.get("idempotent",False) and r["semantic_pass"] for r in rows)
+        agg["redundant_or_misbound"] = sum(
+            r["intended_achieved"] and not r.get("minimal_and_bound", False) for r in rows)
     return agg
 
 

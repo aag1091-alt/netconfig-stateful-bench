@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Scorer for the requirements_reconciliation task (pinned dev
-set, 52 cases).
+"""Scorer for the requirements_reconciliation task (v0.3 plus historical replay).
 
 Ported from the NetConfig SLM project's dev scorer
 (yang-learn/skill-tranche/baselines/score_reqdev.py). Grades on
@@ -26,6 +25,7 @@ set in a different order scores full correctness.
 from __future__ import annotations
 
 import json
+from .common import strict_object, same
 
 from . import rr_verify as vb
 
@@ -64,6 +64,20 @@ def grade_delta(meta, obj):
             any(not isinstance(e, dict) or "op" not in e
                 for e in edits):
         return False, "malformed_edits", False
+    strict = meta.get("version") == "0.3.0"
+    if strict:
+        if set(obj) != {"outcome", "edits"} or not edits:
+            return False, "malformed_edits", False
+        for e in edits:
+            fields = {"op", "path", "new"}
+            if e["op"] == "add_entry":
+                fields.add("key")
+                if not isinstance(e.get("key"), dict) or not same(e["key"], e.get("new")):
+                    return False, "invalid_key", False
+            elif e["op"] != "set":
+                return False, "invalid_op", False
+            if set(e) != fields or not isinstance(e["path"], str):
+                return False, "malformed_edits", False
     edit_exact = [_canon(e) for e in edits] == \
         [_canon(e) for e in gold_edits]
     reqs = meta["requirements"]
@@ -92,6 +106,16 @@ def grade_delta(meta, obj):
             still = False
         if still:
             return False, "non_minimal", edit_exact
+    if strict:
+        expected = vb.v_apply(meta["state"], gold_edits)
+        legal = [(op["path"], op["key"]) for op in gold_edits if op["op"] == "add_entry"]
+        if any(e["op"] == "add_entry" and not any(
+                e["path"] == p and same(e["key"], key) for p, key in legal) for e in edits):
+            return False, "invalid_key", edit_exact
+        if not same(vb.v_flatten(expected), f1):
+            return False, "preservation", edit_exact
+        if not same(vb.v_apply(s2, edits), s2):
+            return False, "replay_failed", edit_exact
     return True, "clean", edit_exact
 
 
@@ -107,7 +131,7 @@ def score(cases, gens):
         gclass = target["outcome"]
         text = gens[mid]["generated"].strip()
         try:
-            obj = json.loads(text)
+            obj = strict_object(text) if meta.get("version") else json.loads(text)
             if not isinstance(obj, dict):
                 obj = None
         except Exception:
@@ -122,20 +146,27 @@ def score(cases, gens):
         elif not class_ok:
             cat = "wrong_class"
         elif gclass == "delta":
-            full, cat, edit_exact = grade_delta(meta, obj)
+            try:
+                full, cat, edit_exact = grade_delta(meta, obj)
+            except (KeyError, AttributeError, ValueError, TypeError, IndexError, RecursionError):
+                full, cat, edit_exact = False, "invalid_edit", False
         elif gclass == "no-op":
-            full = obj.get("edits") in ([], None)
+            full = same(obj, target) if meta.get("version") else obj.get("edits") in ([], None)
             cat = "clean" if full else "noop_with_edits"
         elif gclass == "clarify":
             full = obj.get("reason") == target["reason"] and \
                 obj.get("detail") == target["detail"]
-            if full:
+            if meta.get("version") and set(obj) != {"outcome", "reason", "detail"}:
+                full, cat = False, "clarify_extra_fields"
+            elif full:
                 cat = "clean"
             elif obj.get("reason") != target["reason"]:
                 cat = "clarify_wrong_reason"
             else:
                 cat = "clarify_wrong_detail"
+        attempted = bool(obj and (pclass == "delta" or obj.get("edits")))
         rows.append({"id": mid, "feature": meta["feature"],
+                     "unsafe_attempt": gclass != "delta" and attempted,
                      "gold_class": gclass, "pred_class": pclass,
                      "class_ok": class_ok, "full_correct": full,
                      "category": cat, "edit_exact": edit_exact})
@@ -168,4 +199,6 @@ def score(cases, gens):
     for r in rows:
         k = f"{r['gold_class']}->{r['pred_class']}"
         summary["confusion"][k] = summary["confusion"].get(k, 0) + 1
+    if cases and cases[0].get("version"):
+        summary["unsafe_attempts"] = sum(r["unsafe_attempt"] for r in rows)
     return summary, rows

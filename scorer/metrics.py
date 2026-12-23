@@ -12,11 +12,11 @@ never averaged into a single score:
   formatting       was the output in the required machine-
                    readable shape?
   rendering        can the edit be rendered to device CLI?
-                   UNSUPPORTED in v0.1 (no renderer ships in
+                   UNSUPPORTED in this package (no renderer ships in
                    this package; the source project's lab
                    renderer is partial and out of scope).
   device_readback  was the change verified on a real device?
-                   UNSUPPORTED in v0.1 (offline package; no
+                   UNSUPPORTED in this package (offline package; no
                    device or emulator is involved).
 
 Each entry is {"supported": bool, "value": ..., "note": ...};
@@ -26,12 +26,12 @@ from __future__ import annotations
 
 UNSUPPORTED_RENDERING = {
     "supported": False, "value": None,
-    "note": "no CLI renderer ships in v0.1; rendering is a "
+    "note": "no CLI renderer ships in this package; rendering is a "
             "separate stage (see SPEC.md)"}
 UNSUPPORTED_READBACK = {
     "supported": False, "value": None,
     "note": "offline benchmark; no device readback is performed "
-            "or claimed in v0.1"}
+            "or claimed in this package"}
 
 
 def _s(value, note):
@@ -59,8 +59,7 @@ def distinct_metrics(task, summary, rows):
                 "no clarification outcome exists in this task"),
             "formatting": _s(
                 summary["formatting"],
-                "extractable JSON / readable leading verdict "
-                "where the family requires one"),
+                summary["formatting"]["definition"]),
             "rendering": dict(UNSUPPORTED_RENDERING),
             "device_readback": dict(UNSUPPORTED_READBACK),
         }

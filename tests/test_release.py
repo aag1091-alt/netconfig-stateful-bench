@@ -42,6 +42,9 @@ class TestRelease(unittest.TestCase):
             for item, row in zip(load_jsonl(HERE / path), table.to_pylist(), strict=True):
                 self.assertEqual(item, json.loads(row["record_json"]))
                 self.assertEqual(item["id"], row["id"])
+                self.assertEqual(row["version"], "0.3.0")
+                self.assertEqual(item["group"],row["group"])
+                self.assertEqual(task,row["track"])
                 self.assertEqual(item["prompt"], row["prompt"])
                 if "gold" in item:
                     self.assertEqual(item["gold"], json.loads(row["reference"]))

@@ -34,7 +34,7 @@
       "resource_type": "software"
     }
   ],
-  "title": "netconfig-stateful-bench: a model-neutral benchmark for stateful network-configuration reasoning (v0.2.0)",
+  "title": "netconfig-stateful-bench: a model-neutral benchmark for stateful network-configuration reasoning (v0.3.0)",
   "upload_type": "software",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

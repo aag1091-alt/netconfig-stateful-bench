@@ -1,6 +1,6 @@
 # NetConfig Stateful Bench
 
-Can a model make the requested network change and leave the rest alone? Version 0.2.0 tests this on **648 public cases**. The scorer works offline and never connects to a switch.
+Can a model make the requested network change and leave the rest alone? Version 0.3.0 tests this on **648 public cases**. The scorer works offline and never connects to a switch.
 
 [Run with NetConfEval](NETCONFEVAL.md) · [Get the dataset](https://huggingface.co/datasets/aag1091/netconfig-stateful-bench) · [Scoring rules](SPEC.md)
 
@@ -13,25 +13,11 @@ Can a model make the requested network change and leave the rest alone? Version 
 | requirements_reconciliation | 96 | Should the model make a minimal edit, leave the state alone or ask for details? |
 | composition | 104 | Do the edits reach the requested state and preserve everything else? |
 
-## Inkling 2 Mini comparison
+## What changed in v0.3?
 
-Each NetConfig YANG adapter answered the same 648 public cases in Stateful Bench v0.2.0. Each column shows the percentage of cases passed. **Bold** marks the best score in that column.
+Every case has a new prompt and ID. The scorer requires one JSON object. Clarifications cannot include edits, and already-correct configurations need an empty edit list. Matched cases test whether the model notices a different rule order or starting state.
 
-| Checkpoint | YANG (300) | Conflicts (148) | Reconciliation (96) | Composition (104) |
-|---|---:|---:|---:|---:|
-| v71 | **94.3%** | 11.5% | 33.3% | 46.2% |
-| v98 | 86.0% | **41.9%** | **53.1%** | 83.7% |
-| v143 | 89.3% | 3.4% | 49.0% | **89.4%** |
-| v247-control† | 92.7% | 18.9% | 16.7% | 20.2% |
-| v247-blend† | 91.0% | 13.5% | 0.0% | 23.1% |
-| v270 | 83.3% | 7.4% | 7.3% | 72.1% |
-| v371† | 83.7% | 6.8% | 40.6% | 70.2% |
-
-† We matched these three names using Tinker timestamps, training order and upload dates. Their weight hashes were not verified.
-
-v71 led on YANG. v98 led on exact conflict detection and reconciliation. v143 led on composition. All seven missed every one of the 32 reconciliation cases that required edits.
-
-[Results and method](https://github.com/aag1091-alt/netconfig-stateful-bench/blob/main/results/inkling-648/REPORT.md) · [Score table CSV](https://github.com/aag1091-alt/netconfig-stateful-bench/blob/main/results/inkling-648/comparison.csv)
+**Run models again for v0.3.** Older answers and scores belong to their original release. Report the four tracks separately. The public cases are development data.
 
 ## Try it without a model
 
@@ -58,7 +44,27 @@ The [NetConfEval guide](NETCONFEVAL.md) covers prompt export, local Ollama infer
 
 ## Interpret the results
 
-Report each track separately. Answers are public, so label tuning results as development scores. The [original audit](AUDIT.md) covers 366 cases. The 282 additions have automated checks only. No private holdouts are included. This benchmark does not validate rendered CLI or read back device state.
+Report each track separately. Answers are public, so label tuning results as development scores. The [original audit](AUDIT.md) covers 366 cases. The [v0.3 validation report](VALIDATION.md) covers all four tracks. No private holdouts are included. This benchmark does not validate rendered CLI or read back device state.
+
+## Historical Inkling 2 Mini comparison · v0.2.0
+
+Each NetConfig YANG adapter answered the same 648 public cases in Stateful Bench v0.2.0. Each column shows the percentage of cases passed. **Bold** marks the best score in that column.
+
+| Checkpoint | YANG (300) | Conflicts (148) | Reconciliation (96) | Composition (104) |
+|---|---:|---:|---:|---:|
+| v71 | **94.3%** | 11.5% | 33.3% | 46.2% |
+| v98 | 86.0% | **41.9%** | **53.1%** | 83.7% |
+| v143 | 89.3% | 3.4% | 49.0% | **89.4%** |
+| v247-control† | 92.7% | 18.9% | 16.7% | 20.2% |
+| v247-blend† | 91.0% | 13.5% | 0.0% | 23.1% |
+| v270 | 83.3% | 7.4% | 7.3% | 72.1% |
+| v371† | 83.7% | 6.8% | 40.6% | 70.2% |
+
+† The project sampler registry confirmed the three previously inferred identifiers. The weights were not independently hash-verified.
+
+v71 led on YANG. v98 led on exact conflict detection and reconciliation. v143 led on composition. All seven missed every one of the 32 reconciliation cases that required edits.
+
+[Results and method](https://github.com/aag1091-alt/netconfig-stateful-bench/blob/main/results/inkling-648/REPORT.md) · [Score table CSV](https://github.com/aag1091-alt/netconfig-stateful-bench/blob/main/results/inkling-648/comparison.csv)
 
 [Manifest](cases/MANIFEST.json) · [Changes](CHANGELOG.md) · [Report a defect](MAINTENANCE.md) · [Apache 2.0](LICENSE)
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Scorer for the yang_schema task (bench v1 public subset).
 
+In v0.3 all 300 answers require a single type-sensitive JSON object.
+The following rules describe archived baseline replay only.
 Mechanical grading only — no human or model grading. Graders
 ported verbatim from the NetConfig SLM project's bench scorer
 (yang-learn/score_bench.py, which implements the project's
@@ -29,6 +31,7 @@ recorded baseline file therefore reproduces the source's
 from __future__ import annotations
 
 import json
+from .common import strict_object, same
 
 from .common import extract_json, lead_verdict
 
@@ -145,6 +148,16 @@ def score(cases, gens):
     for rid in sorted(refs):
         rec = refs[rid]
         g = gens[rid]
+        if rec.get("version") == "0.3.0":
+            obj = strict_object(g["generated"])
+            want = json.loads(rec["completion"])
+            hit = None
+            if rec["family"] == "instance_validity" and not want["valid"]:
+                hit = bool(obj and same(obj.get("node"), want["node"]))
+            rows.append({"id": rid, "family": rec["family"], "pass": same(obj, want),
+                         "node_hit": hit, "format_ok": obj is not None,
+                         "stopped_cleanly": g.get("stopped_cleanly", True)})
+            continue
         ok, node_hit = GRADERS[rec["family"]](rec, g["generated"])
         fam = rec["family"]
         if fam in ("state_reconstruction", "typed_edit"):
@@ -167,6 +180,8 @@ def score(cases, gens):
                       "JSON object is extractable; instance_validity/"
                       "revised_schema: a readable leading verdict is "
                       "present; path_meaning excluded (free text)"}
+    if cases and cases[0].get("version") == "0.3.0":
+        out["formatting"]["definition"] = "one strict JSON object across every family"
     for fam in sorted({r["family"] for r in rows}):
         out["by_family"][fam] = _agg(
             [r for r in rows if r["family"] == fam])

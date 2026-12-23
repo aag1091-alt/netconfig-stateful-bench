@@ -1,142 +1,43 @@
-# Task specification — netconfig-stateful-bench v0.2.0
+# Stateful Bench v0.3.0
 
-This benchmark is **model-neutral**: a task is a set of cases
-(prompt + gold), a deterministic offline scorer, and a set of
-distinct metrics. Nothing in the specification references a
-particular model, vendor API, or serving stack. Any system that
-can consume the case prompts and produce text outputs can be
-scored.
+The four public development tracks contain 648 synthetic tasks. Each prompt is a standalone request. Send only the prompt to the model, adding the documented NetConfEval wrapper when applicable. Never send the record, reference, ID, family or group. Use fresh context for every case.
 
-## Scope pin (v0.2.0)
+Return one JSON object with no prose or code fences. Duplicate keys at any depth, nonfinite numbers and trailing answers fail. Object member order and whitespace do not matter. Booleans, integers, floating point numbers and strings are distinct. The JSONL predictions file must contain exactly one string-valued generated field for each requested ID. A failed invocation gets an empty string. Never silently drop or repair answers.
 
-| Dimension | Pin |
-|---|---|
-| Platform schema | Cisco IOS XE **26.2.1** native YANG, Catalyst 9300 / **cat9k** module set (yang_schema and composition tasks) |
-| Policy dialect | Project-pinned numbered-statement dialect (conflict_order) |
-| State dialect | Project-pinned nested-state + REQUIRE-line dialect (requirements_reconciliation) |
-| Version | v0.2.0 — 648 records pinned in cases/MANIFEST.json. Historical scores cover the 366-case v0.1 prefix. |
+## YANG schema · 300
 
-Stages not in scope for v0.2.0 are labeled **unsupported** rather
-than omitted: CLI *rendering* of edits and *device readback*
-appear in the metric matrix below as unsupported for every
-task. A score report from this package never claims them.
+These tasks retain the IOS XE 26.2.1 facts and hypothetical revisions from v0.2. Each revised prompt specifies a structured answer. The grader compares the entire object against the reference.
 
-## Tasks
+| Family | Cases | Required content |
+|---|---:|---|
+| Path meaning | 32 | Exact type chain and default or exact when expression |
+| Instance validity | 67 | Boolean validity and constrained local node, null for a valid instance |
+| Reconstruction | 80 | Complete resulting state, including rollback cases |
+| Typed edits | 41 | Complete typed operation list or exact error and selector |
+| Revised schema | 80 | Boolean permission and applicable rule identifier |
 
-### 1. yang_schema (300 cases, `cases/yang_schema/bench.jsonl`)
+Type chains use the project's textual convention. See the public references for serialization. This measures precise reproduction of scoped schema facts. It does not run a general YANG validator at scoring time.
 
-Five families include 40 new rollback tasks and 54 decisions under explicitly hypothetical local revisions. The model answers
-the record's `prompt`; grading is mechanical:
+## Ordered conflicts · 148
 
-| Family | n | Grade |
-|---|---|---|
-| path_meaning | 32 | the schema's verbatim type expression (or `when` xpath) appears in the output |
-| instance_validity | 67 | leading Valid/Invalid verdict matches the yangson-validated intended verdict; secondary: invalid items should name the expected node's leaf |
-| state_reconstruction | 80 | first complete JSON object deep-equals the gold after-state |
-| typed_edit | 41 | extracted JSON `edits` deep-equals the gold edit set; selector-negatives grade on `error` equality |
-| revised_schema | 80 | leading Yes/No matches the gold verdict AND the exact rule citation appears verbatim |
+For 74 pairs, one policy change or an ordering change alters the correct answer. Compare all pairs, including shadowed rules. Equal source site, opposite action and intersecting IPv4 ranges imply a conflict. The earlier rule wins. Full overlap means the later range is contained in the earlier range. Include subnet boundaries. Report all contradictions sorted by earlier and later index. The headline metric requires every detail. A correct flag alone earns only secondary verdict credit.
 
-Case records carry `prompt`, `completion` (the gold answer) and
-`fact` (the grading facts, extracted with pyang; instance
-verdicts produced by yangson against the scoped library — see
-AUDIT.md).
+## Requirements reconciliation · 96
 
-### 2. conflict_order (148 dev cases, `cases/conflict_order/dev.jsonl`)
+The 32 groups each contain one delta, one no-op and one clarification. Delta and no-op share identical requirements. The six families cover addressing, switchports, routes, OSPF, extended ACLs and time or name servers. Each has equal counts per outcome. Exactly one unresolved leaf has a question mark or incompatible mandatory values in the clarification cases. The current state cannot resolve missing requirements.
 
-Numbered policy statements are evaluated top-to-bottom; the
-first matching statement wins. Order pairs by earlier index, then later index. The model must report every
-conflicting pair as one JSON object:
-`{"conflict": bool, "contradictions": [{"earlier", "later",
-"winner", "overlap"}]}` — output the JSON object only.
+- A no-op requires exactly {"outcome":"no-op","edits":[]}.
+- Clarification requires only outcome, reason and detail. The reason is missing-information or contradictory-requirements. Detail is the exact relative leaf path. Even an empty edits field is outside this contract.
+- A delta requires exactly outcome and a nonempty edits array. List creation carries only its key in both key and new. Use set for leaf writes. Preserve keyed paths and integer types. Access VLANs must exist in the VLAN list. Independent edits may commute. The applier checks satisfaction, declared changes, preservation, single-edit removal minimality and stable replay. Server lists are unordered.
 
-Grades: envelope compliance (exact shape), verdict accuracy
-(the `conflict` bool vs gold), full exact (deep equality with
-the gold label). Failure classes: unparseable /
-envelope_broken / verdict_wrong / detail_wrong / clean.
+Report full correctness and the action confusion matrix. The unsafe_attempts diagnostic counts parsed delta outcomes or nonempty edits on clarification and no-op cases. Malformed text fails separately. The diagnostic cannot detect intent in arbitrary prose.
 
-### 3. requirements_reconciliation (96 dev cases, `cases/requirements_reconciliation/dev.jsonl`)
+## Composition · 104
 
-Given a current state S and supplied requirements R, produce
-the smallest edit set making S satisfy R exactly, leave
-unmentioned configuration untouched, answer `no-op` when S
-already satisfies R, and answer `clarify` (with a reason and a
-detail leaf) when R is under-specified or self-contradictory.
+80 changes and 24 already-satisfied requests use the native IOS XE subset. Each satisfied request is paired with a change request at its resulting state. Protect bystander interfaces and unrelated settings. The scorer checks the state, leaf differences, minimal operations, target bindings, optional prior values and VLAN dependencies. It accepts reordering of independent VLAN creates. VLAN entry order is immaterial. A redundant write, even if later reversed, fails. Replay treats an identical VLAN entry as already present. This is a simulator check, not a device retry guarantee.
 
-Grades, in two levels: outcome-class accuracy (delta / no-op /
-clarify), and **full correctness graded semantically** with an
-independent checker — edits apply cleanly, the resulting state
-satisfies every requirement, the applied leaf diff touches
-exactly the declared paths (preservation), and dropping any
-single edit breaks satisfaction (minimality). Edit-set identity
-with gold is recorded only as a secondary statistic: an
-equivalent edit set in a different order scores full
-correctness.
+## Reporting and boundaries
 
-### 4. composition (104 dev cases, `cases/composition/dev.jsonl`)
+Report each complete track, per-family diagnostics where available, model and revision, decoding settings, prompt wrapper and all failures. The Parquet scorer also counts groups with every member correct. The group is a scenario identifier, not a statistical independence guarantee. The public test split is for development. Portions derive from earlier public tasks. No claim of training isolation or independent human validation is made.
 
-Multi-edit configuration changes on the pinned IOS XE schema
-(access-port configuration: create VLAN entries, set data/voice
-VLANs). The model returns typed edits only. Grading is semantic
-state application with a deterministic applier:
-
-- **intended change** — the applied state canonically equals
-  the gold after-state;
-- **preservation** — the before→applied leaf diff removes
-  nothing and touches only the gold intended paths.
-
-Failure categories (reported, never folded into the score):
-unparseable / unsupported_op / invalid_edit.
-
-## Interpreting v0.2.0
-
-Reconciliation includes 32 cases per outcome. The 44 added cases
-are no-op or clarify. Clarification grading checks reason and detail
-but does not reject extra edits. Composition adds 24 edit and
-24 satisfied scenarios. Redundant edits can pass when they leave
-the correct final state. Report each complete track separately.
-The original audit covers the v0.1 prefix only. See NETCONFEVAL.md
-for the adapter and the separate reachability experiment.
-
-## Generations format
-
-One JSON object per line: `{"id": <case id>, "generated":
-<raw model output>, "stopped_cleanly": <bool, optional>}`.
-Sampling conditions are the submitter's choice; the recorded
-baselines used greedy decoding, seed 1234, max_tokens 768 (see
-`baselines/REPRODUCTION.md`).
-
-## Distinct metrics (never blended)
-
-Every scoring run reports these six families **separately**:
-
-| Metric | yang_schema | conflict_order | requirements | composition |
-|---|---|---|---|---|
-| intended_change | per-family mechanical pass | verdict accuracy + full-exact rate | semantic full correctness | applied state == gold after-state |
-| preservation | unsupported (subsumed by whole-state equality in state_reconstruction) | unsupported (no state edited) | preservation-failure rate on gold-delta cases | preservation_ok rate |
-| clarification | unsupported (no such outcome) | unsupported (no such outcome) | clarify full accuracy (reason + detail leaf) | unsupported (no such outcome) |
-| formatting | extractable JSON / readable leading verdict where required | envelope rate | parseable-outcome rate | applied rate (parse + valid ops + applier accepts) |
-| rendering | **unsupported in v0.2.0** | **unsupported** | **unsupported** | **unsupported** |
-| device_readback | **unsupported in v0.2.0** | **unsupported** | **unsupported** | **unsupported** |
-
-Unsupported means the stage does not exist in this package —
-not that it scored zero.
-
-## Holdout policy (summary)
-
-Public cases are development material. Endpoint evaluation uses
-sealed holdouts that are **not** in this repository (reserved
-skill holdouts 52+52, the 120-case composition holdout, the
-8-item bench held-out slice): existence and counts are recorded
-in `cases/MANIFEST.json`; content is never published, and this
-package's scorers never read them. Full policy: MAINTENANCE.md
-and AUDIT.md.
-
-## Rules for use
-
-- Do not train or tune on these cases and then report scores on
-  them as evaluation; they are public development data.
-- Never tune on the sealed holdouts (they are not available
-  anyway) — and do not tune on these public cases *against* a
-  sealed-holdout claim.
-- Report the benchmark version (v0.2.0) and the case-manifest
-  sha256s with any published score.
+Use [NetConfEval](NETCONFEVAL.md) for the adapter and optional native Step 1 experiments. The four stateful scores are separate from upstream scores. API calling, routing algorithm generation, NETCONF transport, emulator deployment and device readback are outside this release.

@@ -5,7 +5,7 @@ Fully offline: stdlib only, no network, no API keys. Scores a
 generations file against the public cases and reports the six
 distinct metric families separately (see scorer/metrics.py and
 SPEC.md). Rendering and device readback are unsupported in
-v0.2 and are reported as such, never silently dropped.
+v0.3 and are reported as such, never silently dropped.
 
 Generations format: JSONL, one object per case:
   {"id": "<case id>", "generated": "<raw model output>",
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import gzip
 import sys
 from pathlib import Path
 
@@ -66,10 +67,10 @@ def score_task(task, gens_path, cases_root=HERE, *, legacy=False):
         # Published baselines cover exactly the frozen v0.1 prefix.
         meta = json.loads((cases_root / "cases/MANIFEST.v0.1.json").read_bytes())
         pin = meta["files"][rel.removeprefix("cases/")]
-        prefix = (cases_root / rel).read_bytes().splitlines(keepends=True)[:pin["records"]]
+        prefix = gzip.decompress((cases_root / "baselines" / (task+".v01.gz")).read_bytes()).splitlines(keepends=True)
         if hashlib.sha256(b"".join(prefix)).hexdigest() != pin["sha256"]:
             raise ValueError(f"Changed v0.1 cases for {task}")
-        cases = cases[:pin["records"]]
+        cases = [json.loads(line) for line in prefix]
     gens = load_gens(gens_path)
     if not legacy and set(gens) != {r["id"] for r in cases}:
         raise ValueError(f"Generation IDs must exactly match {len(cases)} {task} cases")

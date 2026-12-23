@@ -194,8 +194,8 @@ class TestPreservation(unittest.TestCase):
         # (the extra leaf is unrelated to R), so the failure
         # must surface as the preservation category specifically.
         # (An honestly declared extra edit is instead caught by
-        # the minimality check, and payload fields beyond the
-        # key in an add_entry "new" are ignored by the applier —
+        # the minimality check. The v0.3 envelope also rejects
+        # payload fields beyond the key in add_entry —
         # see grade_delta's check order.)
         import copy
         for case in cases("requirements_reconciliation"):
@@ -205,7 +205,9 @@ class TestPreservation(unittest.TestCase):
                         if isinstance(v, dict) and v), None)
             if top is None:
                 continue
-            subtree = copy.deepcopy(case["state"][top])
+            # Keep all required changes in place so this isolates preservation.
+            from scorer.rr_verify import v_apply
+            subtree = v_apply(case["state"], case["gold"]["edits"])[top]
             host = next((v for v in subtree.values()
                          if isinstance(v, dict)), subtree)
             host["zz-extra-leaf"] = "x"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scorer for the conflict_order task (pinned dev set, 52 cases).
+"""Scorer for the conflict_order task (v0.3 plus historical replay).
 
 Ported from the NetConfig SLM project's dev scorer
 (yang-learn/skill-tranche/baselines/score_confdev.py). Grades:
@@ -19,6 +19,7 @@ detail_wrong, clean.
 from __future__ import annotations
 
 import json
+from .common import strict_object, same
 
 
 def envelope_ok(obj) -> bool:
@@ -35,8 +36,8 @@ def envelope_ok(obj) -> bool:
             return False
         if set(c) != {"earlier", "later", "winner", "overlap"}:
             return False
-        if not isinstance(c["earlier"], int) or \
-                not isinstance(c["later"], int):
+        if type(c["earlier"]) is not int or \
+                type(c["later"]) is not int:
             return False
         if c["winner"] not in ("allow", "forbid"):
             return False
@@ -56,7 +57,9 @@ def score(cases, gens):
         text = gens[mid]["generated"].strip()
         cls, verdict, exact = None, None, False
         try:
-            obj = json.loads(text)
+            obj = strict_object(text) if cases[0].get("version") else json.loads(text)
+            if obj is None:
+                cls = "unparseable"
         except Exception:
             obj = None
             cls = "unparseable"

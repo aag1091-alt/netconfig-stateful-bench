@@ -1,3 +1,11 @@
+# v0.3.0 · Matched state and policy checks
+
+Every case has a new prompt and ID. The scorer requires one JSON object. Clarifications cannot include edits, and already-correct configurations need an empty edit list. Matched cases test whether the model notices a different rule order or starting state.
+
+**Run models again for v0.3.** Older answers and scores belong to their original release. Report the four tracks separately. The public cases are development data.
+
+The previous scorer could accept extra edits in clarifications, missing no-op arrays and redundant composition writes. The new version rejects these. YANG answers now use structured references and conflicts use matched policies. The old v0.1 cases for baseline verification are archived as compressed JSONL under baselines. See [validation](VALIDATION.md).
+
 # Changelog
 
 ## v0.2.0

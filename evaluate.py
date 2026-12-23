@@ -12,7 +12,12 @@ def grade(task,data,preds):
     records=[json.loads(x['record_json']) for x in data]
     summary,scored=module.score(records,preds)
     correct={r['id'] for r in scored if r[key]}
-    return {'correct':len(correct),'total':len(data),'added_correct':sum(x['id'] in correct for x in data if x['version']=='0.2'),'added_total':sum(x['version']=='0.2' for x in data),'summary':summary}
+    if any(x['version']!='0.3.0' for x in data): raise ValueError('Expected v0.3.0 data')
+    groups={}
+    for x in data:
+        groups.setdefault(x['group'],[]).append(x['id'] in correct)
+    return {'version':'0.3.0','correct':len(correct),'total':len(data),
+            'groups_all_correct':sum(all(v) for v in groups.values()),'groups':len(groups),'summary':summary}
 def integration(path):
     sys.path.insert(0,str(Path(path).resolve()))
     from netconfeval.formatters.formatters import step_1_input_formatter,step_1_conflict_formatter
@@ -49,6 +54,10 @@ def main():
             r=json.loads(line)
             if r['id'] in preds or not isinstance(r['generated'],str):raise ValueError('Duplicate ID or non-text generation')
             preds[r['id']]={'generated':r['generated']}
+    if a.mode=='score':
+        expected={x['id'] for task in selected for x in rows(task)}
+        if set(preds)!=expected:
+            raise ValueError('Prediction IDs must match the v0.3.0 selection exactly')
     ids=set();prompts=set()
     for task in selected:
         data=rows(task)

@@ -1,57 +1,30 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "total": 648,
-  "hugging_face": "https://huggingface.co/datasets/aag1091/netconfig-stateful-bench/tree/7c66bdcf1a651c727e11ecaaacd81324656d4f03",
   "files": {
     "yang_schema/bench.jsonl": {
       "records": 300,
-      "sha256": "728faa51c8c1c06c29b4f5d042276ed09e01facc04efbd874e209f2a5ef3c0cd",
-      "legacy_records": 206,
-      "added": 94,
+      "sha256": "30af9ee09f5990aaefaff9d2d3c8e19728f44230c5d214387d13a6f5c470a90b",
       "parquet": "data/yang_schema.parquet",
-      "parquet_sha256": "1181f2ab00ffbc1632ef6556e9c9b0f3dc24d50b1e914eb8e37843f2cdd52a5f"
+      "parquet_sha256": "b38e78f1a857f93d88a449729e1c2ebbed0ce8caffd428b0a2d1db2e017226f4"
     },
     "conflict_order/dev.jsonl": {
       "records": 148,
-      "sha256": "40d6075930eb89715d15247c568f351b1d14520aca83b14a4e5aba5fa4694f98",
-      "legacy_records": 52,
-      "added": 96,
+      "sha256": "15320cc2d7f624c13470cad9d5eb218d69da6afc4e0429ba6fcfdb6fc4a57e85",
       "parquet": "data/conflict_order.parquet",
-      "parquet_sha256": "1dbff9a534af19572fb2c25041d4234e4a737995f69884baf1edefd9c1188c00"
+      "parquet_sha256": "9a818ea9c47b0b000da6b7c098862f2a03d12f148aaa49ed77c4d56efcef2f17"
     },
     "requirements_reconciliation/dev.jsonl": {
       "records": 96,
-      "sha256": "8f6d10f51d73ebf117b20e80e4c7d5c1b6e721041a3d93499571e256b6666e5b",
-      "legacy_records": 52,
-      "added": 44,
+      "sha256": "f32204569159c79a3b00c3f1212e42fc0c6bf10caf86bdddc8c6c7c18b89697e",
       "parquet": "data/requirements_reconciliation.parquet",
-      "parquet_sha256": "451f8a848023803e97ac5f228522ef1155336c5e978d58397aa8ff83cfb39000"
+      "parquet_sha256": "979c4bc96dfd8f9dd25b3d2766588c16fd783acef6d9f0c71f9cc45dada210f1"
     },
     "composition/dev.jsonl": {
       "records": 104,
-      "sha256": "92adf2999ece95d2b3829027362c335b2e8559a32751d66baa88ff6965cb4294",
-      "legacy_records": 56,
-      "added": 48,
+      "sha256": "ca76fd942f2b463052f7121c3f04bab980e38a31f36b4e79c285b68e8be613d5",
       "parquet": "data/composition.parquet",
-      "parquet_sha256": "ec19ed921dfc48d9b0dfdc6ee6b637d386acbbc60da9b1eb706b98256c19c577"
-    }
-  },
-  "sealed_inventory": {
-    "skill_holdout_conflict_order": {
-      "records": 52,
-      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-    },
-    "skill_holdout_requirements_reconciliation": {
-      "records": 52,
-      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-    },
-    "composition_holdout_v98": {
-      "records": 120,
-      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
-    },
-    "bench_held_out_slice": {
-      "records": 8,
-      "policy": "sealed endpoint holdout \u2014 existence and count only; content never exported, never scored against by this package"
+      "parquet_sha256": "23d111e4e37e53cdf2e4f22bb1c28604a08352b3a7abac3689d24d2bc52f338f"
     }
   }
 }

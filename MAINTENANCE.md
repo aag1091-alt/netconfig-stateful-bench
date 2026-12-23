@@ -1,3 +1,7 @@
+# Active release v0.3.0
+
+Use [v0.3 generation and checks](VALIDATION.md). The manifest covers public records only. The old build_cases.py and build_baselines.py scripts and audit procedures below describe historical versions. Do not regenerate v0.3 with them.
+
 # Maintenance process
 
 ## Issue queue convention

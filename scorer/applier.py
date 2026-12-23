@@ -32,7 +32,7 @@ def find_key(node, seg, parent_key=None):
     raise KeyError(f"cannot resolve {seg!r} among {sorted(node)}")
 
 
-def apply_mine(state, edits):
+def apply_mine(state, edits, *, ensure=False):
     st = deepcopy(state)
     root = st[ROOT_KEY]
     for e in edits:
@@ -43,6 +43,8 @@ def apply_mine(state, edits):
                 k = find_key(node, seg, pk)
                 node, pk = node[k], k
             lk = find_key(node, segs[-1], pk)
+            if ensure and e["new"] in node.get(lk, []):
+                continue
             node.setdefault(lk, []).append(deepcopy(e["new"]))
             continue
         key = e["target"]["key"]
