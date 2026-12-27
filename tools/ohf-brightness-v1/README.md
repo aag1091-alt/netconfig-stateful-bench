@@ -2,6 +2,22 @@
 
 Check the semantic interpretation and rendered response of a lighting adapter against 47 requests in nine groups from the [OHF-Voice intent suite](https://github.com/OHF-Voice/intents/tree/7fa3f7306fd69852612c0e4d5f400bacad5a27ea). The four upstream combinations cover area, context, floor and named targets. The [submission contract](PROTOCOL.md) defines the additional group metrics. These results are separate from the main network configuration benchmark.
 
+## Outside-lab kit 1.0.1
+
+**Outside replication is pending.** The [five-file kit](OHF-lab-1.0.1.zip) pairs the [lighting source](https://huggingface.co/aag1091/edge-lighting-model/tree/fe2457d10e91be9d7b4456974c11b33a3d1e79a6) with this [pinned scorer](https://github.com/aag1091-alt/netconfig-stateful-bench/tree/544298769cfc3bcd940dbb3372e40c27b27d47df/tools/ohf-brightness-v1). Use Windows x64, CPython 3.12.10 and zlib 1.3.1. From a fresh directory containing just the ZIP, verify the download and run the fictional checks in PowerShell.
+
+```powershell
+$kit = 'OHF-lab-1.0.1.zip'
+if ((Get-FileHash $kit).Hash -ne 'ed4a0b0e2553d3c8a4d9b3d4e1c7f2a4d5cebe3108346e7bc1da3288850b9cbc') { throw 'Kit digest mismatch' }
+python -I -m zipfile -e $kit lab
+Set-Location lab
+python -I -S -B selfcheck.py
+```
+
+Expect five fictional attempts, one valid aggregate and 27 rejection checks. This command runs no public cases. Version 1.0.1 keeps the blank report separate from generated output on Windows and checks extracted recipe files against the source archive.
+
+For an actual study, follow the extracted README. Fetch verified inputs online, then disconnect. Register the plan hash externally before capture and seal the first attempt before scoring. Keep the original runtime and dependency notices. Report only aggregates and provenance in a copy of `RESULT-TEMPLATE.json`. Do not export reference answers into the study workspace. A local directory lock cannot establish independence or exclude runs elsewhere. The public panel measures parser behavior only.
+
 ## Reproduce the reference check
 
 Use a clean folder on Windows x64 with CPython 3.12. The local reference used 3.12.10. Run the following command from this folder while connected. It retrieves the pinned upstream archive and 13 public wheels and checks each digest without installing packages.
