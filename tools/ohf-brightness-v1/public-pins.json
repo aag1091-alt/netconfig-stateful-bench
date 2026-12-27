@@ -1,0 +1,71 @@
+{
+  "colorama-0.4.6-py2.py3-none-any.whl": {
+    "package": "colorama==0.4.6",
+    "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl"
+  },
+  "hassil-3.13.1-py3-none-any.whl": {
+    "package": "hassil==3.13.1",
+    "sha256": "815fe5555275a49cb4e0413ad7182c419dfa39480fbec2e1c8776f29218869b3",
+    "url": "https://files.pythonhosted.org/packages/e5/b2/6342805ee33fdeadc618ff0d56058e7185141b56eb6052deaa526c322bdf/hassil-3.13.1-py3-none-any.whl"
+  },
+  "iniconfig-2.3.1-py3-none-any.whl": {
+    "package": "iniconfig==2.3.1",
+    "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "url": "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl"
+  },
+  "intents.tar.gz": {
+    "sha256": "0e7cc2cfc8e3ef1b83900f1f78b35b3d2b017a37afe93480e951154a7cceca14",
+    "url": "https://codeload.github.com/OHF-Voice/intents/tar.gz/7fa3f7306fd69852612c0e4d5f400bacad5a27ea"
+  },
+  "jinja2-3.1.6-py3-none-any.whl": {
+    "package": "Jinja2==3.1.6",
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+  },
+  "markupsafe-3.0.4-cp312-cp312-win_amd64.whl": {
+    "package": "MarkupSafe==3.0.4",
+    "sha256": "11935df9bf455ed0c04eb87bcd720f02b1fe5e02128a9430f23aed6f93336fc7",
+    "url": "https://files.pythonhosted.org/packages/3f/bf/62495e180b7000aaf30000fff849e933f74264638057176cf46852500adc/markupsafe-3.0.4-cp312-cp312-win_amd64.whl"
+  },
+  "packaging-26.4-py3-none-any.whl": {
+    "package": "packaging==26.4",
+    "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"
+  },
+  "pluggy-1.7.0-py3-none-any.whl": {
+    "package": "pluggy==1.7.0",
+    "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "url": "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl"
+  },
+  "pygments-2.21.1-py3-none-any.whl": {
+    "package": "Pygments==2.21.1",
+    "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
+    "url": "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl"
+  },
+  "pytest-9.2.0-py3-none-any.whl": {
+    "package": "pytest==9.2.0",
+    "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "url": "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl"
+  },
+  "pyyaml-6.0.5-cp312-cp312-win_amd64.whl": {
+    "package": "PyYAML==6.0.5",
+    "sha256": "f570b8a68c24563f835c398a63114daabc93edac6d96500018bf944ebe6b3e17",
+    "url": "https://files.pythonhosted.org/packages/53/e8/1f393fa258c0f26d284e8d511b928106754871d2b62a1bb3365aaf220540/pyyaml-6.0.5-cp312-cp312-win_amd64.whl"
+  },
+  "regex-2026.11.19-cp312-cp312-win_amd64.whl": {
+    "package": "regex==2026.11.19",
+    "sha256": "6b379ac8a3d0f21f2490e3b6264bb82e0bf572c0c14c44d6f12b8e4e3fa37117",
+    "url": "https://files.pythonhosted.org/packages/77/2d/8f5b2641845be2e5990763702ddc3c454f2bad9fc67592b253406d1650bb/regex-2026.11.19-cp312-cp312-win_amd64.whl"
+  },
+  "unicode_rbnf-2.5.2-py3-none-any.whl": {
+    "package": "unicode-rbnf==2.5.2",
+    "sha256": "70611f5c2fb4f2a8b82c510df08e73a6bc79832803e212ac117e01fd49e34314",
+    "url": "https://files.pythonhosted.org/packages/ac/83/8c9fcaef1244a10b52767f3bc60370e0a2d9e1fe31031de904d4e59b606e/unicode_rbnf-2.5.2-py3-none-any.whl"
+  },
+  "voluptuous-0.16.0-py3-none-any.whl": {
+    "package": "voluptuous==0.16.0",
+    "sha256": "ee342095263e1b5afbd4d418cb5adc92810eebfd07696bb033a261210df33db4",
+    "url": "https://files.pythonhosted.org/packages/d1/00/0e0da784245c93cf346150ab67634177bf277f93b7a162bb56c928c39c04/voluptuous-0.16.0-py3-none-any.whl"
+  }
+}

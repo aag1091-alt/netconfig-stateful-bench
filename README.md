@@ -6,6 +6,8 @@ Can a model make the requested network change and leave the rest alone? Version 
 
 ## What does each track test?
 
+For the separate smart lighting experiment, see the [OHF brightness scorer](tools/ohf-brightness-v1/README.md). It is a standalone tool and leaves the four v0.3.0 tracks, denominators and public cases unchanged.
+
 | Track | Cases | Question |
 |---|---:|---|
 | yang_schema | 300 | Can the model read a schema, check a value or reconstruct a configuration? |

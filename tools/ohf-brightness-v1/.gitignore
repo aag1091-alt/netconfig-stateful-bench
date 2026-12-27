@@ -1,0 +1,4 @@
+clean/
+tmp*/
+*.jsonl
+selftest.json
