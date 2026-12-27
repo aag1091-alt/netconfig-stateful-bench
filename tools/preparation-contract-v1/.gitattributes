@@ -1,0 +1,4 @@
+CONTRACT.md -text whitespace=cr-at-eol,-blank-at-eof
+SOURCES.txt -text whitespace=cr-at-eol,-blank-at-eof
+selftest.py -text whitespace=cr-at-eol,-blank-at-eof
+verify.py -text whitespace=cr-at-eol,-blank-at-eof
