@@ -19,6 +19,36 @@ python -I -S -B explicit.py export requests.jsonl
 
 The self-test checks 4 native combinations, 47 aligned outputs, 13 negative controls and 9 group checks. Expected SHA-256 of `selftest.json` on the reference platform is `59ea1a8ec721f4a9fd0410f61625ac7a74b6a1cefa4552cce3185b548a6fcd14`. Generated folders contain extracted sources and dependencies. The network guard is a Python audit hook. For isolation use an offline machine.
 
+## Export a local reference for the score command
+
+The self-test keeps its reference responses in memory. [export_reference.py](export_reference.py) runs that self-test and writes three local diagnostics. It relies on the internal names `ref` and `blob` in [Hub scorer v1.0.0](https://huggingface.co/datasets/aag1091/netconfig-stateful-bench/resolve/b36501346359505498a3d86f1137147ea3131269/OHF-brightness-scorer-v1.0.0.zip). Keep the files local. They use public test answers and cannot measure an adapter or model.
+
+On Windows x64 with Python 3.12.10, save the helper from this directory and the linked ZIP as `scorer.zip` in a fresh folder. Run PowerShell there.
+
+```powershell
+if ((Get-FileHash scorer.zip).Hash -ne 'ea198c06f24221398e6ec09f11d31b5bbff7020cbda10ccf9ba22f0f9c948e9c') { throw 'Unexpected scorer ZIP' }
+python -I -m zipfile -e scorer.zip scorer
+Set-Location scorer
+python -I -S -B explicit.py fetch
+```
+
+After fetching, the remaining commands work offline. Use a fresh directory on each run. The helper refuses to replace an existing diagnostics folder.
+
+```powershell
+python -I -S -B explicit.py export requests.jsonl
+python -I -S -B ../export_reference.py
+python -I -S -B explicit.py score diagnostics/reference.jsonl
+python -I -S -B explicit.py score diagnostics/abstain.jsonl
+python -I -S -B explicit.py score diagnostics/missing.jsonl
+```
+
+| Diagnostic | Expected exit | Expected result |
+| --- | --- | --- |
+| Reference | 0 | 47 correct, nine perfect groups |
+| All abstain | 0 | 47 unsupported, conditional accuracy undefined |
+| Missing last row | 2 | Ineligible, one missing ID |
+
+
 ## Score a new submission
 
 Keep IDs outside the predictor. Pass only the supplied request, area context and inventory. Save the first response for each request and record the adapter and output hashes before scoring.
