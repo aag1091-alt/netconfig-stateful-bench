@@ -1,0 +1,16 @@
+{
+  "fit": "example-training",
+  "smoke": "example-smoke",
+  "artifact": "final/example.bin",
+  "step": 12,
+  "tokens": "e5c2b74e9f330323d50d4a07fa49dbb395fbb6cb3966a82f48dda26a151e64f3",
+  "reference": "8fd738464416dcd3cf41adef18290d37bf50e1f70177c22471262a60cede5d47",
+  "blocked_adapter": "a989e48370fe0375681e0e7097a0a426d5c4b2f870872c25b3ceaa7e6a09bc05",
+  "format": "example-text",
+  "training_format": "example-object",
+  "renderer": "example-renderer",
+  "families": [
+    "alpha",
+    "beta"
+  ]
+}
