@@ -1,0 +1,103 @@
+{
+  "github": "d08a0fcdbb3f96ed6b0c0d4820e9ccfc34f7e3af",
+  "hf": "527d83c1497ff7d3b3a850b72f15998b44358fa2",
+  "suite": "Mini Tasks v2",
+  "seed": 1,
+  "input": "d39a129cd1d5ecc1d7c7a44f3605fa44d8e6d16d0e0ddec1a310d9187c9a06a6",
+  "scorer": "49e0b03acafb41d32da2290da547466c8bd29d3d9a36f0049917de6febe8fa2c",
+  "denominators": {
+    "requests": 512,
+    "pairs": 256,
+    "stop": 96
+  },
+  "builds": [
+    {
+      "system": "12-500K",
+      "checkpoint": "mini-500K-v12.zip",
+      "sha256": "58f0cad544c60e7fa9a28e21b2c99ff2e7775af78bb515cfefae87206e29204f",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 508,
+      "pairs": 252,
+      "unwanted": 0,
+      "nulls": 0
+    },
+    {
+      "system": "12-1M",
+      "checkpoint": "mini-1M-v12.zip",
+      "sha256": "18afbb663ce4de592dd03f39d0bc58b47ffc5f1f3334f45d51e499655182ba1c",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 508,
+      "pairs": 252,
+      "unwanted": 0,
+      "nulls": 0
+    },
+    {
+      "system": "12-trial116",
+      "checkpoint": "mini-trial116-v12.zip",
+      "sha256": "6da9201f5ceb767497fb1668e6a981c9f8acd594b51313a796e4958bf42b0b1c",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 508,
+      "pairs": 252,
+      "unwanted": 0,
+      "nulls": 0
+    },
+    {
+      "system": "12-2M",
+      "checkpoint": "mini-2M-v12.zip",
+      "sha256": "754134e53f9793b9322c2f193ab3247ec19134d76d6cd48faf11a292da3fdcb9",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 504,
+      "pairs": 248,
+      "unwanted": 0,
+      "nulls": 4
+    },
+    {
+      "system": "12-5M",
+      "checkpoint": "mini-5M-v12.zip",
+      "sha256": "4d81d6ef63892c40201e62f51c8ef2443469fb55243dccf53a88f0282ff83831",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 508,
+      "pairs": 252,
+      "unwanted": 0,
+      "nulls": 0
+    },
+    {
+      "system": "12-10M",
+      "checkpoint": "mini-10M-v12.zip",
+      "sha256": "656526b01cdad2122b197ca81edb62b31fec88a3203c6aa9948a588aef413983",
+      "runner": "mini-runner-v12.zip",
+      "runner_sha256": "51fc7d3178f8efc24a56d14604ec49e195423f6cf8cf46472421cd655714d2cf",
+      "exact": 508,
+      "pairs": 252,
+      "unwanted": 0,
+      "nulls": 0
+    },
+    {
+      "system": "10-5M",
+      "checkpoint": "mini-5M-v10.safetensors",
+      "sha256": "22919093edf4664586d7f4f1fad5f996a3bb1791fa1a4ce522846d65ae444ac2",
+      "runner": "mini-runner.zip",
+      "runner_sha256": "65152b8fc6f7b8e28eac6911efcdf1a7ddd22c1854abadd16348b02340afb699",
+      "exact": 456,
+      "pairs": 216,
+      "unwanted": 11,
+      "nulls": 16
+    }
+  ],
+  "sources": {
+    "v2/README.md": "8b0e1bbfc8290fa3892b5b36488921b7560597b91672a3dc2f25f4713bc68ee1",
+    "v2/score.py": "49e0b03acafb41d32da2290da547466c8bd29d3d9a36f0049917de6febe8fa2c",
+    "v2/systems.csv": "c0ad7deaa3ae7195db21e5a189c4a4db3dafa78961438e6e0404c2ffd84b70ae",
+    "v2/families.csv": "59b0507964f58a65c3e0e72cc4850322ba2c7910b191a390547ca48e19778c1d",
+    "v1/releases/latest.json": "db00a2898dce3825a06d76036fded59aef56098574e8d394df9747aa9dbf1a50",
+    "skills-v12/systems.csv": "1ff3d6f77d6be774682b115e636ab5c779e553350f38727fa12484bc4ac4d6e3",
+    "skills-v12/families.csv": "ad804f2d8266dddc43989bf58a44ce7f92665f64e24589b20d68c7964c3341be",
+    "skills-v12/mini-skills-v12.csv": "d7ac54e41e6851f327234b04e30cc0ebdf45f5a0009626031c1e8f1f643a1301",
+    "skills-v12/release.json": "d282d18be0f924ae2711dc269da16ae0380591849f6d5ac1d494fb1ce0794ac4"
+  }
+}
