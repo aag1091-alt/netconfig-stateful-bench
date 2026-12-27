@@ -1,0 +1,34 @@
+{
+  "500K": {
+    "adapters": {
+      "cancellation": "864071be84612ce7d83aa7a83cf36c5fc34dcbd6eb1ffb2efed5711b98472478",
+      "clarification": "485000655ce3c3ceb66685e2acbe00676f8e0a8e3e5c3f88056013611977505a",
+      "paths": "fa8c1ebed24daef74c0c6b45a923c13f025abc7ae8193bb03f327958800388b1",
+      "permission": "34d4a6119cca899718ab0b454f23bd976f4e57be5a10d2743a9729e3aa1f39a8",
+      "protection": "f48e5e2a60cab6e7349df06a770dac20b77294209583a5c780744d58867f0c6d",
+      "waypoint": "d1ad87fa9284e488b50affa888d628d0a7fbd3b4918ce7df9798d102633cd3ce"
+    },
+    "base": "29c937f86adf51f0620385d0330dec3f7bc45fb854f8cd21fede00047ba5eecb",
+    "engine": "3098d12e509e3163fa0d94227124206ed404cd9fd4f6329c3d7ada6bec94357c",
+    "key": "12-500K",
+    "model": "7330df40641ff44d0ba6f88478ea72e910516f4dc97c1731fca87da990c1af85",
+    "selector": "500K",
+    "status": "layout-only"
+  },
+  "5M": {
+    "adapters": {
+      "cancellation": "4077351b019eae8341fc33f304f4cfb789f1f859e1e06733e7a94923322aa587",
+      "clarification": "ccbe2ab24673a600607d444a860fb82af5d11faf37cedd641ffb2daafb7f0597",
+      "paths": "a1850f0556b8dba5ca6c9d4d689e68279dda7ca1ac87389d7d110732a91678aa",
+      "permission": "8eb4688b215f11d2873f6bb7c09062a3192c39d777f41b6be6770e3c3781fdb6",
+      "protection": "7160c0ebc907496bf9815c8158f6c8fe8ee085310df5c15def1db5e8cc26b8d8",
+      "waypoint": "caae2d864404ca0391e9d50c5d0ec61f42bfcd899fd1fde348cd3f3574abd3c9"
+    },
+    "base": "d9439e366b455a6f5be5ca707c3be80af6d9f58de3eb34e39c57f5db46689fd6",
+    "engine": "3098d12e509e3163fa0d94227124206ed404cd9fd4f6329c3d7ada6bec94357c",
+    "key": "12-5M",
+    "model": "da0396b13c62eb9f15117da193f932994d06c3482e3045a2e5738cbac13246dc",
+    "selector": "5M",
+    "status": "layout-only"
+  }
+}
